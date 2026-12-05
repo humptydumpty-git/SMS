@@ -1,16 +1,16 @@
 # Product concept brief: one-way SMS and reminders
 
 **Prepared for:** Elorm Kofi Amelordzi  
-**Working concept name:** SendLater (name to be validated)  
+**Product name:** Hump SMS
 **Document purpose:** Concept definition, feasibility assessment, and recommendations only. This is not an application build or a technical implementation specification.
 
 ## 1. Executive summary
 
 A cross-device messaging tool that lets its owner compose and send SMS to one person, selected contacts, or saved groups; schedule one-off or recurring reminders; and review delivery status and spending. The same account should work on mobile, tablet, and desktop.
 
-**Overall feasibility: feasible, with important conditions.** The Hump Credit Supabase project has now been inspected and contains an active `send-sms` Edge Function using SMSOnlineGH, plus `SMS_API_KEY` and `SMS_SENDER_ID` function secrets. A new, separate `nudge-sms-send` Edge Function has been deployed for this app. It verifies Supabase JWTs, checks the caller's `hump.uid_role()` against Hump Credit's existing dispatcher role list, validates numbers, limits batches to 100, and calls the configured SMSOnlineGH route. Supabase itself is backend infrastructure, not the SMS carrier. Supabase's documented built-in SMS provider setup is for authentication messages. [Supabase phone-login documentation](https://supabase.com/docs/guides/auth/phone-login)
+**Overall feasibility: feasible, with important conditions.** The Hump Credit Supabase project has now been inspected and contains an active `send-sms` Edge Function using SMSOnlineGH, plus `SMS_API_KEY` and `SMS_SENDER_ID` function secrets. A separate `hump-sms-send` Edge Function is deployed for this app. It verifies Supabase JWTs, checks the caller's `hump.uid_role()` against Hump Credit's existing dispatcher role list, validates numbers, limits batches to 100, and calls the configured SMSOnlineGH route. Supabase itself is backend infrastructure, not the SMS carrier. Supabase's documented built-in SMS provider setup is for authentication messages. [Supabase phone-login documentation](https://supabase.com/docs/guides/auth/phone-login)
 
-**Implementation boundary:** immediate messages can be submitted to SMSOnlineGH by an authenticated Hump Credit admin. This does not yet provide delivery receipts, pricing/balance lookup, shared contact storage, or server-side scheduled delivery.
+**Implementation boundary:** immediate messages can be submitted to SMSOnlineGH by an authenticated Hump Credit staff account whose role is allowed by Hump Credit's dispatcher. This does not yet provide delivery receipts, pricing/balance lookup, shared contact storage, or server-side scheduled delivery.
 
 The app must not promise arbitrary or anonymous sender names. A sender ID should be an identity the gateway and mobile networks permit and approve. Using an alpha sender ID commonly makes a message one-way, but exact reply behavior varies by route and network. An anonymous or misleading identity risks rejection, blocking, and abuse. Marketing must still have a compliant opt-out path even if the displayed sender cannot receive replies.
 
